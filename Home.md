@@ -1,42 +1,77 @@
-# Welcome
+still under construction...
 
-Welcome to your wiki! This is the default page we've installed for your convenience. Go ahead and edit it.
+# Using The Component Rating System
 
-## Wiki features
+## What it does...
+...comming soon...
+- rating components
+- adaption
+- uses (for what)
 
-This wiki uses the [Markdown](http://daringfireball.net/projects/markdown/) syntax.
+## Scala, Java
+The  TrueSkill Rating System (TSRS) is written in Scala, which is bytecode compatible with Java, so it runs on the JVM. The TSRS can be embedded in your Scala or Java application. One easy way of setting up a Scala developement enviroment is the Scala IDE for eclipse: http://scala-ide.org/ 
 
-The wiki itself is actually a mercurial repository, which means you can clone it, edit it locally/offline, add images or any other file type, and push it back to us. It will be live immediately.
+TSRS runs in Scala 2.9.2 .
 
-Go ahead and try:
+## Simple Example Setup of TrueSkill Rating System
+To simply use the TrueSkill Rating System you need to instantiate the class
 
-```
-$ hg clone https://bitbucket.org/alesia/alesia-component-rating-system/wiki
-```
+    val tsrs = alesia.componentrating.TrueSkillRatingSystem()
 
-Wiki pages are normal files, with the .md extension. You can edit them locally, as well as creating new ones.
+This instance holds the knowledgebase; updates are also submitted to it. Initially, nothing is known about your components. This changes, as more comparison results are submitted. 
 
-## Syntax highlighting
+A comparison result is an ordering of components resembling their relative results at the time of the comparison. A simple example will help understand comparison results:
 
+    val comparisonResult = List("Pentium", "486", "C64")
 
-You can also highlight snippets of text (we use the excellent [Pygments][] library).
+Components are identified by a string. In the above example, a comparison of three components resembling computer models has resulted in an ordering according to their computation power with the "Pentium" model scoring first place, the 468 second and the C64 last.
 
-[Pygments]: http://www.pygments.org/
+The TrueSkill Rating System was build to rank compound "teams" formed out of one or more components each. This means, the three components above need to be in teams of one member each:
 
+    val compResult = List( Set("Pernium"), Set("468"), Set("C64") )
 
-Here's an example of some Python code:
+For the comparison result to take effect and TSRS updating the knowledgebase accordingly, the comparison result needs to be submitted to the instance of the ranking system:
 
-```
-#!python
+    tsrs.submitResults(compResult)
 
-def wiki_rocks(text):
-    formatter = lambda t: "funky"+t
-    return formatter(text)
-```
+Each submission changes the knwoledgebase and updates what TSRS believes to be the real strenght of each component. After several updates, if the submitted comparison results are not to noisy and each component show up in at least some updates, TSRS comes up with a ranking of the components somewhat resemling their "real" (with regards to the submitted comparison results) strengt.
 
+The knowledge base can be accessed in two ways. One, the components can be compared with regards to their current strength using the comparator interface:
 
-You can check out the source of this page to see how that's done, and make sure to bookmark [the vast library of Pygment lexers][lexers], we accept the 'short name' or the 'mimetype' of anything in there.
-[lexers]: http://pygments.org/docs/lexers/
+    val comparisonOfTwoComponents = tsrs.compare("486", "C64") // will yield some double < 0 here
 
+Second, the strength and uncertainty of each component in the knowledge base can be accessed directly:
 
-Have fun!
+    val strength = tsrs.getPoints("Pentium") // will yield some double around 30.0 here
+    val uncertainty = tsrs.getUncertainty("Pentium") // will yield some double around 9.0 here
+
+The meaning of thise values are straight forward: the component with higher points is more likely to win a comparison and a higher uncertainty means that the lately submitted comparison results have been somewhat contradictory.
+
+## Advanced Features
+### Setting the Rating of a Component
+To overwrite the rating of one component or to add a component with a certain rating instead of the default one `injectRating` can be used:
+
+    tsrs.injectRating("ComponentName", 40.0/*Points, Mean*/, 8.0/*Uncertainty*/)
+
+### Partially Reusing the Rating of an old Component after it was updated
+It may happen that a component has been updated, that is, its strength has supposedly changed greatly, but the old rating should still be taken into account. In that case, use the same name for the new rating as you did for the old one and call `componentUpdated`:
+
+    tsrs.componentUpdated("ComponentName")
+
+The uncertainty of the Component is increased in the knowledge base to take account of the update. At the point of writing this, it is multiplied by 1.5. 
+
+### Default Values
+...comming soon...
+
+### Partial Play Component Factors
+...comming soon...
+
+### The Influence of Team Size
+One of the more controversial features of TrueSkill is the influence it gives to team size on the supposed team strength: the strenght of the team equals the sum of the strength of its components. The result is, that components, which play in bigger teams more often, are ranked lower. 
+
+There are some applications, for which a different approach is prefered. For example, the team strength could be around the average strength of this teams components, so the influence of team size (almost) removed. 
+This can be set in the `advancedOptions`, which are then passed to the TSRS on construction:
+
+    val tsrs = TrueSkillRatingSystem()(new DefaultOptions, new AdvancedOptions(useVPBalancing=true))
+
+Note that, if any options are passed, both must be present. The above example uses the Virtual Player Team Size Balancing which was observed to be somewhat closer to the desired effect than the Partial Play Team Size Balancing.
