@@ -73,7 +73,12 @@ Note that `new AdvancedOptions` part is necessary here due to a limitation of Sc
 The default values you can change are: the default skill consisting of mean and uncertainty (example: `defaultSkill = new NormalDist( myMean, myUncertainty )`), draw propability `pDraw`, skill chain `beta`, uncertainty additive factor tau `tau`, accuracy of the approximative algorithm `delta` (note: the closer to 0 the more accurate) and the debug flag `debug`.
 
 ### Partial Play Component Factors
-...comming soon...
+The original inventors of TrueSkill considered a scenario, where a player, could propably not participate in the whole game but rather leave or join after some time. To take account of that partial play was develloped. 
+When submitting game results to the TrueSkillRatingSystem a player can be marked as contributing only partly to his teams performance in this game. To set the partial play factor for a component to 50%:
+
+    tsrs.setPartialPlayFactor("myComponentName", 0.5)
+
+This is persistent within the TrueSkillRatingSystem instance.
 
 ### The Influence of Team Size
 One of the more controversial features of TrueSkill is the influence it gives to team size on the supposed team strength: the strenght of the team equals the sum of the strength of its components. The result is, that components, which play in bigger teams more often, are ranked lower. 
