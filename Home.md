@@ -61,7 +61,16 @@ It may happen that a component has been updated, that is, its strength has suppo
 The uncertainty of the Component is increased in the knowledge base to take account of the update. At the point of writing this, it is multiplied by 1.5. 
 
 ### Default Values
-...comming soon...
+The TrueSkill algorithm relies on some basic variables that influence its work***
+For those variables default values are given in the papers that introduced TrueSkill. The Alesia Component Rating System holds these variables in the class `TrueSkillDefaultValues`, an instance of which can be implicitely passed to `TrueSkillRatingSystem`. For most purposes, nothing needs to be passed and the default values as given by the paper of Herbrich are used. 
+
+If you want to change a variable refer to the following example (setting the "skill chain" beta to 500):
+
+    val myDefaultValues = new TrueSkillDefaultValues(beta = 500.0)
+    val tsrs = alesia.componentrating.TrueSkillRatingSystem()(myDefaultValues, new AdvancedOptions)
+
+Note that `new AdvancedOptions` part is necessary here due to a limitation of Scala (both parameters need to be stated).
+The default values you can change are: the default skill consisting of mean and uncertainty (example: `defaultSkill = new NormalDist( myMean, myUncertainty )`), draw propability `pDraw`, skill chain `beta`, uncertainty additive factor tau `tau`, accuracy of the approximative algorithm `delta` (note: the closer to 0 the more accurate) and the debug flag `debug`.
 
 ### Partial Play Component Factors
 ...comming soon...
