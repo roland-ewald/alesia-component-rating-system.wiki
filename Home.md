@@ -1,24 +1,17 @@
-still under construction...
+# Component Rating System
 
-# Using The Component Rating System
+This *Component Rating System* can be used to evaluate individual components of a software system by considering performance evaluations of component *combinations*.
+It provides a default implementation that is based on [Microsoft's TrueSkill(tm) player rating system](http://research.microsoft.com/en-us/projects/trueskill) and also a generic interface for alternative implementations.
 
-## What it does...
-...comming soon...
-- rating components
-- adaption
-- uses (for what)
+## Development
+The  Component Rating System (CRS) is written in [Scala](http://www.scala-lang.org), which is bytecode-compatible with Java, i.e. it runs on the JVM. The CRS can thus be easily used in any Scala or Java application. One easy way of setting up a Scala developement enviroment is the [Scala IDE for Eclipse](http://scala-ide.org/). Scala 2.9.2 is required for compilation.
 
-## Scala, Java
-The  TrueSkill Rating System (TSRS) is written in Scala, which is bytecode compatible with Java, so it runs on the JVM. The TSRS can be embedded in your Scala or Java application. One easy way of setting up a Scala developement enviroment is the Scala IDE for eclipse: http://scala-ide.org/ 
+## Simple Example Setup of Component Rating System
+To simply use the Component Rating System you need to instantiate the class
 
-TSRS runs in Scala 2.9.2 .
+    val crs: ComponentRatingSystem = alesia.componentrating.TrueSkillRatingSystem()
 
-## Simple Example Setup of TrueSkill Rating System
-To simply use the TrueSkill Rating System you need to instantiate the class
-
-    val tsrs = alesia.componentrating.TrueSkillRatingSystem()
-
-This instance holds the knowledgebase; updates are also submitted to it. Initially, nothing is known about your components. This changes, as more comparison results are submitted. 
+This instance holds the component ratings and receives updates in the form of component combination comparisons. Initially, nothing is known about your components. This changes as more comparison results are submitted. 
 
 A comparison result is an ordering of components resembling their relative results at the time of the comparison. A simple example will help understand comparison results:
 
@@ -28,22 +21,22 @@ Components are identified by a string. In the above example, a comparison of thr
 
 The TrueSkill Rating System was build to rank compound "teams" formed out of one or more components each. This means, the three components above need to be in teams of one member each:
 
-    val compResult = List( Set("Pernium"), Set("468"), Set("C64") )
+    val compResult = List( Set("Pentium"), Set("468"), Set("C64") )
 
-For the comparison result to take effect and TSRS updating the knowledgebase accordingly, the comparison result needs to be submitted to the instance of the ranking system:
+For the comparison result to take effect and the CRS updating the knowledgebase accordingly, the comparison result needs to be submitted to the instance of the ranking system:
 
-    tsrs.submitResults(compResult)
+    crs.submitResults(compResult)
 
-Each submission changes the knwoledgebase and updates what TSRS believes to be the real strenght of each component. After several updates, if the submitted comparison results are not to noisy and each component show up in at least some updates, TSRS comes up with a ranking of the components somewhat resemling their "real" (with regards to the submitted comparison results) strengt.
+Each submission changes the knwoledgebase and updates what the CRS believes to be the real strenght of each component. After several updates, if the submitted comparison results are not to noisy and each component show up in at least some updates, the CRS comes up with a ranking of the components somewhat resemling their "real" (with regards to the submitted comparison results) strengt.
 
 The knowledge base can be accessed in two ways. One, the components can be compared with regards to their current strength using the comparator interface:
 
-    val comparisonOfTwoComponents = tsrs.compare("486", "C64") // will yield some double < 0 here
+    val comparisonOfTwoComponents = crs.compare("486", "C64") // will yield some double < 0 here
 
 Second, the strength and uncertainty of each component in the knowledge base can be accessed directly:
 
-    val strength = tsrs.getPoints("Pentium") // will yield some double around 30.0 here
-    val uncertainty = tsrs.getUncertainty("Pentium") // will yield some double around 9.0 here
+    val strength = crs.getPoints("Pentium") // will yield some double around 30.0 here
+    val uncertainty = crs.getUncertainty("Pentium") // will yield some double around 9.0 here
 
 The meaning of thise values are straight forward: the component with higher points is more likely to win a comparison and a higher uncertainty means that the lately submitted comparison results have been somewhat contradictory.
 
@@ -51,23 +44,24 @@ The meaning of thise values are straight forward: the component with higher poin
 ### Setting the Rating of a Component
 To overwrite the rating of one component or to add a component with a certain rating instead of the default one `injectRating` can be used:
 
-    tsrs.injectRating("ComponentName", 40.0/*Points, Mean*/, 8.0/*Uncertainty*/)
+    crs.injectRating("ComponentName", 40.0/*Points, Mean*/, 8.0/*Uncertainty*/)
 
 ### Partially Reusing the Rating of an old Component after it was updated
 It may happen that a component has been updated, that is, its strength has supposedly changed greatly, but the old rating should still be taken into account. In that case, use the same name for the new rating as you did for the old one and call `componentUpdated`:
 
-    tsrs.componentUpdated("ComponentName")
+    crs.componentUpdated("ComponentName")
 
 The uncertainty of the Component is increased in the knowledge base to take account of the update. At the point of writing this, it is multiplied by 1.5. 
 
-### Default Values
+### TrueSkill's Default Values
+
 The TrueSkill algorithm relies on some basic variables that influence its work***
-For those variables default values are given in the papers that introduced TrueSkill. The Alesia Component Rating System holds these variables in the class `TrueSkillDefaultValues`, an instance of which can be implicitely passed to `TrueSkillRatingSystem`. For most purposes, nothing needs to be passed and the default values as given by the paper of Herbrich are used. 
+For those variables default values are given in the papers that introduced TrueSkill. The Alesia Component Rating System holds these variables in the class `TrueSkillDefaultValues`, an instance of which can be implicitely passed to `TrueSkillRatingSystem`. For most purposes, nothing needs to be passed and the default values as given by the paper of [Herbrich et al.](http://research.microsoft.com/apps/pubs/default.aspx?id=67956) are used. 
 
 If you want to change a variable refer to the following example (setting the "skill chain" beta to 500):
 
     val myDefaultValues = new TrueSkillDefaultValues(beta = 500.0)
-    val tsrs = alesia.componentrating.TrueSkillRatingSystem()(myDefaultValues, new AdvancedOptions)
+    val crs = alesia.componentrating.TrueSkillRatingSystem()(myDefaultValues, new AdvancedOptions)
 
 Note that `new AdvancedOptions` part is necessary here due to a limitation of Scala (both parameters need to be stated).
 The default values you can change are: the default skill consisting of mean and uncertainty (example: `defaultSkill = new NormalDist( myMean, myUncertainty )`), draw propability `pDraw`, skill chain `beta`, uncertainty additive factor tau `tau`, accuracy of the approximative algorithm `delta` (note: the closer to 0 the more accurate) and the debug flag `debug`.
@@ -76,7 +70,7 @@ The default values you can change are: the default skill consisting of mean and 
 The original inventors of TrueSkill considered a scenario, where a player, could propably not participate in the whole game but rather leave or join after some time. To take account of that partial play was develloped. 
 When submitting game results to the TrueSkillRatingSystem a player can be marked as contributing only partly to his teams performance in this game. To set the partial play factor for a component to 50%:
 
-    tsrs.setPartialPlayFactor("myComponentName", 0.5)
+    crs.setPartialPlayFactor("myComponentName", 0.5)
 
 This is persistent within the TrueSkillRatingSystem instance.
 
@@ -86,6 +80,6 @@ One of the more controversial features of TrueSkill is the influence it gives to
 There are some applications, for which a different approach is prefered. For example, the team strength could be around the average strength of this teams components, so the influence of team size (almost) removed. 
 This can be set in the `advancedOptions`, which are then passed to the TSRS on construction:
 
-    val tsrs = TrueSkillRatingSystem()(new DefaultOptions, new AdvancedOptions(useVPBalancing=true))
+    val crs: ComponentRatingSystem = TrueSkillRatingSystem()(new DefaultOptions, new AdvancedOptions(useVPBalancing=true))
 
 Note that, if any options are passed, both must be present. The above example uses the Virtual Player Team Size Balancing which was observed to be somewhat closer to the desired effect than the Partial Play Team Size Balancing.
