@@ -44,7 +44,10 @@ The meaning of thise values are straight forward: the component with higher poin
 ### Setting the Rating of a Component
 To overwrite the rating of one component or to add a component with a certain rating instead of the default one `injectRating` can be used:
 
-    crs.injectRating("ComponentName", 40.0/*Points, Mean*/, 8.0/*Uncertainty*/)
+    val componentName = "MyComponent"
+    val componentPoints = 40.0 // mean
+    val componentUncertainty = 8.0 // sigma
+    crs.injectRating(componentName, componentPoints, componentUncertainty)
 
 ### Partially Reusing the Rating of an old Component after it was updated
 It may happen that a component has been updated, that is, its strength has supposedly changed greatly, but the old rating should still be taken into account. In that case, use the same name for the new rating as you did for the old one and call `componentUpdated`:
@@ -68,7 +71,7 @@ The default values you can change are: the default skill consisting of mean and 
 
 ### Partial Play Component Factors
 The original inventors of TrueSkill considered a scenario, where a player, could propably not participate in the whole game but rather leave or join after some time. To take account of that partial play was develloped. 
-When submitting game results to the TrueSkillRatingSystem a player can be marked as contributing only partly to his teams performance in this game. To set the partial play factor for a component to 50%:
+When submitting game results to the `TrueSkillRatingSystem` a player can be marked as contributing only partly to his teams performance in this game. To set the partial play factor for a component to 50%:
 
     crs.setPartialPlayFactor("myComponentName", 0.5)
 
@@ -78,7 +81,7 @@ This is persistent within the TrueSkillRatingSystem instance.
 One of the more controversial features of TrueSkill is the influence it gives to team size on the supposed team strength: the strenght of the team equals the sum of the strength of its components. The result is, that components, which play in bigger teams more often, are ranked lower. 
 
 There are some applications, for which a different approach is prefered. For example, the team strength could be around the average strength of this teams components, so the influence of team size (almost) removed. 
-This can be set in the `advancedOptions`, which are then passed to the TSRS on construction:
+This can be set in the `advancedOptions`, which are then passed to the `TrueSkillRatingSystem` on construction:
 
     val crs: ComponentRatingSystem = TrueSkillRatingSystem()(new DefaultOptions, new AdvancedOptions(useVPBalancing=true))
 
