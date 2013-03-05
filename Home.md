@@ -86,3 +86,10 @@ This can be set in the `advancedOptions`, which are then passed to the `TrueSkil
     val crs: ComponentRatingSystem = TrueSkillRatingSystem()(new DefaultOptions, new AdvancedOptions(useVPBalancing=true))
 
 Note that, if any options are passed, both must be present. The above example uses the Virtual Player Team Size Balancing which was observed to be somewhat closer to the desired effect than the Partial Play Team Size Balancing.
+
+# Further Reading
+* TrueSkills homepage at Microsoft Research: http://research.microsoft.com/en-us/projects/trueskill/
+* Important Paper about TrueSkill by Ralf Herbrich: http://research.microsoft.com/apps/pubs/default.aspx?id=67956
+* Microsoft Researchs Online Rank Calculator. Useful for checking results: http://atom.research.microsoft.com/trueskill/rankcalculator.aspx 
+* Article by Jeff Moser about TrueSkill, explains much of the math and contains also a link to his C# implementation: http://www.moserware.com/2010/03/computing-your-skill.html
+
