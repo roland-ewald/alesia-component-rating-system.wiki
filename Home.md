@@ -27,7 +27,7 @@ For the comparison result to take effect and the CRS updating the knowledgebase 
 
     crs.submitResults(compResult)
 
-Each submission changes the knwoledgebase and updates what the CRS believes to be the real strenght of each component. After several updates, if the submitted comparison results are not to noisy and each component show up in at least some updates, the CRS comes up with a ranking of the components somewhat resemling their "real" (with regards to the submitted comparison results) strengt.
+Each submission changes the knowledgebase and updates what the CRS believes to be the real strenght of each component. After several updates, if the submitted comparison results are not too noisy and each component show up in at least some updates, the CRS comes up with a ranking of the components somewhat resemling their "real" (with regards to the submitted comparison results) strength.
 
 The knowledge base can be accessed in two ways. One, the components can be compared with regards to their current strength using the comparator interface:
 
