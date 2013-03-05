@@ -58,7 +58,7 @@ The uncertainty of the Component is increased in the knowledge base to take acco
 
 ### TrueSkill's Default Values
 
-The TrueSkill algorithm relies on some basic variables that influence its work***
+The TrueSkill algorithm relies on some basic variables that influence the updates.
 For those variables default values are given in the papers that introduced TrueSkill. The Alesia Component Rating System holds these variables in the class `TrueSkillDefaultValues`, an instance of which can be implicitely passed to `TrueSkillRatingSystem`. For most purposes, nothing needs to be passed and the default values as given by the paper of [Herbrich et al.](http://research.microsoft.com/apps/pubs/default.aspx?id=67956) are used. 
 
 If you want to change a variable refer to the following example (setting the "skill chain" beta to 500):
