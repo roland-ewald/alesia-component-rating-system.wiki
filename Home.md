@@ -59,7 +59,7 @@ The uncertainty of the Component is increased in the knowledge base to take acco
 ### TrueSkill's Default Values
 
 The TrueSkill algorithm relies on some basic variables that influence the updates.
-For those variables default values are given in the papers that introduced TrueSkill. The Alesia Component Rating System holds these variables in the class `TrueSkillDefaultValues`, an instance of which can be implicitely passed to `TrueSkillRatingSystem`. For most purposes, nothing needs to be passed and the default values as given by the paper of [Herbrich et al.](http://research.microsoft.com/apps/pubs/default.aspx?id=67956) are used. 
+For those variables default values are given in the papers that introduced TrueSkill. The Alesia Component Rating System holds these variables in the class `TrueSkillDefaultValues`, an instance of which can be implicitly passed to `TrueSkillRatingSystem`. For most purposes nothing needs to be passed and the default values as given by the paper of [Herbrich et al.](http://research.microsoft.com/apps/pubs/default.aspx?id=67956) are used. 
 
 If you want to change a variable refer to the following example (setting the "skill chain" beta to 500):
 
@@ -67,10 +67,10 @@ If you want to change a variable refer to the following example (setting the "sk
     val crs = alesia.componentrating.TrueSkillRatingSystem()(myDefaultValues, new AdvancedOptions)
 
 Note that `new AdvancedOptions` part is necessary here due to a limitation of Scala (both parameters need to be stated).
-The default values you can change are: the default skill consisting of mean and uncertainty (example: `defaultSkill = new NormalDist( myMean, myUncertainty )`), draw propability `pDraw`, skill chain `beta`, uncertainty additive factor tau `tau`, accuracy of the approximative algorithm `delta` (note: the closer to 0 the more accurate) and the debug flag `debug`.
+The default values you can change are: the default skill consisting of mean and uncertainty (example: `defaultSkill = new NormalDist( myMean, myUncertainty )`), draw probability `pDraw`, skill chain `beta`, uncertainty additive factor tau `tau`, accuracy of the approximative algorithm `delta` (note: the closer to 0 the more accurate) and the debug flag `debug`.
 
 ### Partial Play Component Factors
-The original inventors of TrueSkill considered a scenario, where a player, could propably not participate in the whole game but rather leave or join after some time. To take account of that partial play was develloped. 
+The original inventors of TrueSkill considered a scenario, where a player, could probably not participate in the whole game but rather leave or join after some time. To take account of that partial play was develloped. 
 When submitting game results to the `TrueSkillRatingSystem` a player can be marked as contributing only partly to his teams performance in this game. To set the partial play factor for a component to 50%:
 
     crs.setPartialPlayFactor("myComponentName", 0.5)
