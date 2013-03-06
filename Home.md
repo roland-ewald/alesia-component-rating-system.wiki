@@ -78,14 +78,14 @@ When submitting game results to the `TrueSkillRatingSystem` a player can be mark
 This is persistent within the TrueSkillRatingSystem instance.
 
 ### The Influence of Team Size
-One of the more controversial features of TrueSkill is the influence it gives to team size on the supposed team strength: the strenght of the team equals the sum of the strength of its components. The result is, that components, which play in bigger teams more often, are ranked lower. 
+One of TrueSkill more controversial features is the influence it lends to team size on the supposed team strength: the strenght of the team equals the sum of the strength of its components. The result is that components which play in bigger teams more often are ranked lower. 
 
-There are some applications, for which a different approach is prefered. For example, the team strength could be around the average strength of this teams components, so the influence of team size (almost) removed. 
-This can be set in the `advancedOptions`, which are then passed to the `TrueSkillRatingSystem` on construction:
+There are some applications, for which a different approach is preferred. For example, the team strength could be around the average strength of this teams' components, so the influence of team size is (almost) removed. 
+This can be set in the `advancedOptions`, which are then passed to the `TrueSkillRatingSystem` on creation:
 
     val crs: ComponentRatingSystem = TrueSkillRatingSystem()(new DefaultOptions, new AdvancedOptions(useVPBalancing=true))
 
-Note that, if any options are passed, both must be present. The above example uses the Virtual Player Team Size Balancing which was observed to be somewhat closer to the desired effect than the Partial Play Team Size Balancing.
+Note that if any options are passed, both must be present. The above example uses the *Virtual Player Team Size Balancing* which was observed to be somewhat closer to the desired effect than the *Partial Play Team Size Balancing*.
 
 # Further Reading
 * TrueSkills homepage at Microsoft Research: http://research.microsoft.com/en-us/projects/trueskill/
