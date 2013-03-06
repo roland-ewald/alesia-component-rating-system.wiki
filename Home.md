@@ -38,11 +38,11 @@ Secondly, the strength and uncertainty of each component in the knowledge base c
     val strength = crs.getPoints("Pentium") // will yield some double around 30.0 here
     val uncertainty = crs.getUncertainty("Pentium") // will yield some double around 9.0 here
 
-The meaning of these values are straight forward: the component with higher points is more likely to win a comparison and a higher uncertainty means that the lately submitted comparison results have been somewhat contradictory.
+The meaning of these values are straight forward: the component with higher points is more likely to win a comparison and a higher uncertainty means that the lately submitted comparison results may have been contradictory.
 
 ## Advanced Features
 ### Setting the Rating of a Component
-To overwrite the rating of one component or to add a component with a certain rating instead of the default one `injectRating` can be used:
+To overwrite the rating of one component or to add a component with a certain rating instead of the default one, `injectRating` can be used:
 
     val componentName = "MyComponent"
     val componentPoints = 40.0 // mean
@@ -50,7 +50,7 @@ To overwrite the rating of one component or to add a component with a certain ra
     crs.injectRating(componentName, componentPoints, componentUncertainty)
 
 ### Partially Reusing the Rating of an old Component after it was updated
-It may happen that a component has been updated, that is, its strength has supposedly changed greatly, but the old rating should still be taken into account. In that case, use the same name for the new rating as you did for the old one and call `componentUpdated`:
+It may happen that a component has been updated, that is, its strength has supposedly changed greatly, but the old rating should still be taken into account. In that case use `componentUpdated`:
 
     crs.componentUpdated("ComponentName")
 
