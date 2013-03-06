@@ -70,7 +70,7 @@ Note that `new AdvancedOptions` part is necessary here due to a limitation of Sc
 The default values you can change are: the default skill consisting of mean and uncertainty (example: `defaultSkill = new NormalDist( myMean, myUncertainty )`), draw probability `pDraw`, skill chain `beta`, uncertainty additive factor tau `tau`, accuracy of the approximative algorithm `delta` (note: the closer to 0 the more accurate) and the debug flag `debug`.
 
 ### Partial Play Component Factors
-The original inventors of TrueSkill considered a scenario, where a player, could probably not participate in the whole game but rather leave or join after some time. To take account of that partial play was developed. 
+The original inventors of TrueSkill considered a scenario, where a player might not participate in the whole game but rather leave or join after some time. To take that into account partial play was developed. 
 When submitting game results to the `TrueSkillRatingSystem` a player can be marked as contributing only partly to his teams performance in this game. To set the partial play factor for a component to 50%:
 
     crs.setPartialPlayFactor("myComponentName", 0.5)
