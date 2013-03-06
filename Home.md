@@ -38,7 +38,7 @@ Secondly, the strength and uncertainty of each component in the knowledge base c
     val strength = crs.getPoints("Pentium") // will yield some double around 30.0 here
     val uncertainty = crs.getUncertainty("Pentium") // will yield some double around 9.0 here
 
-The meaning of thise values are straight forward: the component with higher points is more likely to win a comparison and a higher uncertainty means that the lately submitted comparison results have been somewhat contradictory.
+The meaning of these values are straight forward: the component with higher points is more likely to win a comparison and a higher uncertainty means that the lately submitted comparison results have been somewhat contradictory.
 
 ## Advanced Features
 ### Setting the Rating of a Component
