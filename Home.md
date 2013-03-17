@@ -90,7 +90,7 @@ Note that if any options are passed, both must be present. The above example use
 # Further Reading
 * Paper describing the use of TrueSkill for component base simulation systems: *Jonathan Wienß, Michael Stein, Roland Ewald: Evaluating Simulation Software Components with Player Rating Systems (unpublished)*
 * TrueSkills homepage at Microsoft Research: http://research.microsoft.com/en-us/projects/trueskill/
-* Important Paper about TrueSkill by Ralf Herbrich: http://research.microsoft.com/apps/pubs/default.aspx?id=67956
+* Original paper on TrueSkill byRalf Herbrich, Tom Minka, and Thore Graepel: http://research.microsoft.com/apps/pubs/default.aspx?id=67956
 * Microsoft Researchs Online Rank Calculator. Useful for checking results: http://atom.research.microsoft.com/trueskill/rankcalculator.aspx 
 * F# implementation from Microsoft Research in its Applied Games Group Blog : http://blogs.technet.com/b/apg/archive/2008/06/16/trueskill-in-f.aspx
 * Article by Jeff Moser about TrueSkill, explains much of the math and contains also a link to his C# implementation. Recommended for initial understanding of TS: http://www.moserware.com/2010/03/computing-your-skill.html
