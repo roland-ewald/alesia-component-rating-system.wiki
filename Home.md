@@ -1,36 +1,35 @@
 # Component Rating System
 
-This *Component Rating System* can be used to evaluate individual components of a software system by considering performance evaluations of component *combinations*.
-It provides a default implementation that is based on [Microsoft's TrueSkill(tm) player rating system](http://research.microsoft.com/en-us/projects/trueskill) and also a generic interface for alternative implementations.
+This *Component Rating System* allows to evaluate individual components of a software system by considering performance evaluations of component *combinations*.
+It provides a default implementation that is based on [Microsoft's TrueSkill(tm) player rating system](http://research.microsoft.com/en-us/projects/trueskill) behind a generic interface ready to be used for alternative implementations.
 
 ## Development
-The  Component Rating System (CRS) is written in [Scala](http://www.scala-lang.org), which is bytecode-compatible with Java, i.e. it runs on the JVM. The CRS can thus be easily used in any Scala or Java application. One easy way of setting up a Scala developement enviroment is the [Scala IDE for Eclipse](http://scala-ide.org/). Scala 2.9.2 is required for compilation.
+The  Component Rating System (CRS) is written in [Scala](http://www.scala-lang.org), which is bytecode-compatible with Java, i.e. it runs on the JVM. The CRS can thus be easily used in any Scala or Java application. One easy way of setting up a Scala development environment is the [Scala IDE for Eclipse](http://scala-ide.org/). Scala 2.9.2 is required for compilation.
 
-## Simple Example Setup of Component Rating System
+## Usage
 To use the Component Rating System you need to instantiate the class
-
 ```
 #!scala
 val crs: ComponentRatingSystem = alesia.componentrating.TrueSkillRatingSystem()
 ```
+This instance manages the component ratings and receives updates in the form of component combination comparisons. Initially, nothing is known about your components. This changes as more comparison results are submitted. 
 
-This instance holds the component ratings and receives updates in the form of component combination comparisons. Initially, nothing is known about your components. This changes as more comparison results are submitted. 
-
-A comparison result is an ordering of components resembling their relative results at the time of the comparison. A simple example will help understand comparison results:
-
-    val comparisonResult = List("Pentium", "486", "C64")
-
+A comparison result is an ordering of components, reflecting their relative performance at the time of the comparison. A simple example will help understand comparison results:
+```
+#!scala
+val comparisonResult = List("Pentium", "486", "C64")
+```
 Components are identified by a string. In the above example, a comparison of three components resembling computer models has resulted in an ordering according to their computation power with the "Pentium" model scoring first place, the 468 second and the C64 last.
 
 The TrueSkill Rating System was build to rank compound "teams" formed out of one or more components each. This means, the three components above need to be in teams of one member each:
 
     val compResult = List( Set("Pentium"), Set("468"), Set("C64") )
 
-For the comparison result to take effect and the CRS updating the knowledgebase accordingly, the comparison result needs to be submitted to the instance of the ranking system:
+For the comparison result to take effect and the CRS updating the knowledge base accordingly, the comparison result needs to be submitted to the instance of the ranking system:
 
     crs.submitResults(compResult)
 
-Each submission changes the knowledgebase and updates what the CRS believes to be the real strength of each component. After several updates, if the submitted comparison results are not too noisy and each component show up in at least some updates, the CRS comes up with a ranking of the components somewhat resemling their "real" (with regards to the submitted comparison results) strength.
+Each submission changes the knowledge base and updates what the CRS believes to be the real strength of each component. After several updates, if the submitted comparison results are not too noisy and each component show up in at least some updates, the CRS comes up with a ranking of the components somewhat resembling their "real" (with regards to the submitted comparison results) strength.
 
 The knowledge base can be accessed in two ways. Firstly, the components can be compared with regards to their current strength using the comparator interface:
 
@@ -97,3 +96,4 @@ Note that if any options are passed, both must be present. The above example use
 * Microsoft Researchs Online Rank Calculator. Useful for checking results: http://atom.research.microsoft.com/trueskill/rankcalculator.aspx 
 * F# implementation from Microsoft Research in its Applied Games Group Blog : http://blogs.technet.com/b/apg/archive/2008/06/16/trueskill-in-f.aspx
 * Article by Jeff Moser about TrueSkill, explains much of the math and contains also a link to his C# implementation. Recommended for initial understanding of TS: http://www.moserware.com/2010/03/computing-your-skill.html
+* 
