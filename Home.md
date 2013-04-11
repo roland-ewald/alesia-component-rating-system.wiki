@@ -96,4 +96,6 @@ Note that if any options are passed, both must be present. The above example use
 * Microsoft Researchs Online Rank Calculator. Useful for checking results: http://atom.research.microsoft.com/trueskill/rankcalculator.aspx 
 * F# implementation from Microsoft Research in its Applied Games Group Blog : http://blogs.technet.com/b/apg/archive/2008/06/16/trueskill-in-f.aspx
 * Article by Jeff Moser about TrueSkill, explains much of the math and contains also a link to his C# implementation. Recommended for initial understanding of TS: http://www.moserware.com/2010/03/computing-your-skill.html
-* 
+
+
+![DFG](images/dfg-logo.jpg)
