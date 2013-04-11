@@ -98,4 +98,4 @@ Note that if any options are passed, both must be present. The above example use
 * Article by Jeff Moser about TrueSkill, explains much of the math and contains also a link to his C# implementation. Recommended for initial understanding of TS: http://www.moserware.com/2010/03/computing-your-skill.html
 
 
-![DFG](images/dfg-logo.jpg)
+[![DFG](images/dfg-logo.jpg)][http://www.dfg.de]
