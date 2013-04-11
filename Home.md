@@ -7,9 +7,12 @@ It provides a default implementation that is based on [Microsoft's TrueSkill(tm)
 The  Component Rating System (CRS) is written in [Scala](http://www.scala-lang.org), which is bytecode-compatible with Java, i.e. it runs on the JVM. The CRS can thus be easily used in any Scala or Java application. One easy way of setting up a Scala developement enviroment is the [Scala IDE for Eclipse](http://scala-ide.org/). Scala 2.9.2 is required for compilation.
 
 ## Simple Example Setup of Component Rating System
-To simply use the Component Rating System you need to instantiate the class
+To use the Component Rating System you need to instantiate the class
 
-    val crs: ComponentRatingSystem = alesia.componentrating.TrueSkillRatingSystem()
+```
+#!scala
+val crs: ComponentRatingSystem = alesia.componentrating.TrueSkillRatingSystem()
+```
 
 This instance holds the component ratings and receives updates in the form of component combination comparisons. Initially, nothing is known about your components. This changes as more comparison results are submitted. 
 
