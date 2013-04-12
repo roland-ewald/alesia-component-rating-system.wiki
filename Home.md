@@ -7,7 +7,7 @@ It provides a default implementation that is based on [Microsoft's TrueSkill(tm)
 The  Component Rating System (CRS) is written in [Scala](http://www.scala-lang.org), which is bytecode-compatible with Java, i.e. it runs on the JVM. The CRS can thus be easily used in any Scala or Java application. One easy way of setting up a Scala development environment is the [Scala IDE for Eclipse](http://scala-ide.org/). Scala 2.9.2 is required for compilation.
 
 ## Usage
-To use the Component Rating System you need to instantiate the class
+To use the Component Rating System you need to instantiate the class. In this example the implementation of TrueSkill is used:
 ```
 #!scala
 val crs: ComponentRatingSystem = alesia.componentrating.TrueSkillRatingSystem()
@@ -15,34 +15,28 @@ val crs: ComponentRatingSystem = alesia.componentrating.TrueSkillRatingSystem()
 This instance manages the component ratings and receives updates in the form of component combination comparisons. Initially, nothing is known about your components. This changes as more comparison results are submitted. 
 
 A comparison result is an ordering of components, reflecting their relative performance at the time of the comparison. A simple example will help understand comparison results:
-```
-#!scala
-val comparisonResult = List("Pentium", "486", "C64")
-```
-Components are identified by a string. In the above example, a comparison of three components resembling computer models has resulted in an ordering according to their computation power with the "Pentium" model scoring first place, the 468 second and the C64 last.
 
-The TrueSkill Rating System was build to rank compound "teams" formed out of one or more components each. This means, the three components above need to be in teams of one member each:
+Let's say we have a set of table tennis players and we want to find the best player, or more precisely, a ranking of the players according to their performance in double matches (2 vs. 2). To begin we randomly form two teams of two players: Alan and Bob play against Caesar and Dionysos. Each player can be viewed as a component and a team as the result of those components working together. Likewise, a game is a comparison of components.
+The games are played and now we want to find out how our ranking of players/components has changed. First we have to submit the game result to the rating system:
 ```
 #!scala
-val compResult = List( Set("Pentium"), Set("468"), Set("C64") )
+val comparisonResult = List( Set("Caesar","Dionysos"), Set("Alan","Bob") )
+crs.submitResults(comparisonResult)
 ```
-For the comparison result to take effect and the CRS updating the knowledge base accordingly, the comparison result needs to be submitted to the instance of the ranking system:
-```
-#!scala
-crs.submitResults(compResult)
-```
-Each submission changes the knowledge base and updates what the CRS believes to be the real strength of each component. After several updates, if the submitted comparison results are not too noisy and each component show up in at least some updates, the CRS comes up with a ranking of the components somewhat resembling their "real" (with regards to the submitted comparison results) strength.
+Components are identified by a string. If a new component is submitted to the rating system it is set to the default values. In this example, the ancient players were victorious and this is represented by their team being at the head of the list. The ordering of teams when submitting a result is determined by their relative performance in the game.
 
-The knowledge base can be accessed in two ways. Firstly, the components can be compared with regards to their current strength using the comparator interface:
+Each submission changes the knowledge base and updates what the rating system believes to be the real strength of each component. After several updates, if the submitted comparison results are not too noisy and each component shows up in at least some updates, the rating system comes up with a ranking of the components somewhat resembling their "real" (with regards to the submitted comparison results) strength.
+
+To retrieve the ranking of the components the knowledge base can be accessed in two ways. Firstly, the components can be compared with regards to their current strength using the comparator interface:
 ```
 #!scala
-val comparisonOfTwoComponents = crs.compare("486", "C64") // will yield some double < 0 here
+val comparisonOfTwoComponents = crs.compare("Alan", "Caesar") // will yield some double < 0 here
 ```
 Secondly, the strength and uncertainty of each component in the knowledge base can be accessed directly:
 ```
 #!scala
-val strength = crs.getPoints("Pentium") // will yield some double around 30.0 here
-val uncertainty = crs.getUncertainty("Pentium") // will yield some double around 9.0 here
+val strength = crs.getPoints("Caesar") // will yield some double around 30.0 here
+val uncertainty = crs.getUncertainty("Caesar") // will yield some double around 9.0 here
 ```
 The meaning of these values are straight forward: the component with higher points is more likely to win a comparison and a higher uncertainty means that the lately submitted comparison results may have been contradictory.
 
@@ -116,4 +110,3 @@ Note that if any options are passed, both must be present. The above example use
 ------|------
 [![Institute of Computer Science @ University of Rostock](images/ifi-logo.png)](http://www.informatik.uni-rostock.de)|[![Modeling & Simulation Research Group @ University of Rostock](images/mosi-logo.png)](http://wwwmosi.informatik.uni-rostock.de/mosi)
 [![ALeSiA project](images/alesia-logo.png)](http://wwwmosi.informatik.uni-rostock.de/mosi/projekte/researchproject.2012-03-30.5547975667)| 
-
