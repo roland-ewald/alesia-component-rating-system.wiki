@@ -46,7 +46,6 @@ val uncertainty = crs.getUncertainty("Pentium") // will yield some double around
 ```
 The meaning of these values are straight forward: the component with higher points is more likely to win a comparison and a higher uncertainty means that the lately submitted comparison results may have been contradictory.
 
-## Advanced Features
 ### Setting the Rating of a Component
 To overwrite the rating of one component or to add a component with a certain rating instead of the default one, `injectRating` can be used:
 ```
@@ -63,6 +62,12 @@ It may happen that a component has been updated, that is, its strength has suppo
 crs.componentUpdated("ComponentName")
 ```
 The uncertainty of the Component is increased in the knowledge base to take account of the update. At the point of writing this, it is multiplied by 1.5. 
+
+
+
+# TrueSkill Rating System
+
+This Implementation of the Component Rating System uses TrueSkill to determine how the result of a component comparison influences the points and uncertainty of the involved components. The result ist the `TrueSkill Rating System`.
 
 ### TrueSkill's Default Values
 
