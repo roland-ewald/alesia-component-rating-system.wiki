@@ -22,40 +22,46 @@ val comparisonResult = List("Pentium", "486", "C64")
 Components are identified by a string. In the above example, a comparison of three components resembling computer models has resulted in an ordering according to their computation power with the "Pentium" model scoring first place, the 468 second and the C64 last.
 
 The TrueSkill Rating System was build to rank compound "teams" formed out of one or more components each. This means, the three components above need to be in teams of one member each:
-
-    val compResult = List( Set("Pentium"), Set("468"), Set("C64") )
-
+```
+#!scala
+val compResult = List( Set("Pentium"), Set("468"), Set("C64") )
+```
 For the comparison result to take effect and the CRS updating the knowledge base accordingly, the comparison result needs to be submitted to the instance of the ranking system:
-
-    crs.submitResults(compResult)
-
+```
+#!scala
+crs.submitResults(compResult)
+```
 Each submission changes the knowledge base and updates what the CRS believes to be the real strength of each component. After several updates, if the submitted comparison results are not too noisy and each component show up in at least some updates, the CRS comes up with a ranking of the components somewhat resembling their "real" (with regards to the submitted comparison results) strength.
 
 The knowledge base can be accessed in two ways. Firstly, the components can be compared with regards to their current strength using the comparator interface:
-
-    val comparisonOfTwoComponents = crs.compare("486", "C64") // will yield some double < 0 here
-
+```
+#!scala
+val comparisonOfTwoComponents = crs.compare("486", "C64") // will yield some double < 0 here
+```
 Secondly, the strength and uncertainty of each component in the knowledge base can be accessed directly:
-
-    val strength = crs.getPoints("Pentium") // will yield some double around 30.0 here
-    val uncertainty = crs.getUncertainty("Pentium") // will yield some double around 9.0 here
-
+```
+#!scala
+val strength = crs.getPoints("Pentium") // will yield some double around 30.0 here
+val uncertainty = crs.getUncertainty("Pentium") // will yield some double around 9.0 here
+```
 The meaning of these values are straight forward: the component with higher points is more likely to win a comparison and a higher uncertainty means that the lately submitted comparison results may have been contradictory.
 
 ## Advanced Features
 ### Setting the Rating of a Component
 To overwrite the rating of one component or to add a component with a certain rating instead of the default one, `injectRating` can be used:
-
-    val componentName = "MyComponent"
-    val componentPoints = 40.0 // mean
-    val componentUncertainty = 8.0 // sigma
-    crs.injectRating(componentName, componentPoints, componentUncertainty)
-
+```
+#!scala
+val componentName = "MyComponent"
+val componentPoints = 40.0 // mean
+val componentUncertainty = 8.0 // sigma
+crs.injectRating(componentName, componentPoints, componentUncertainty)
+```
 ### Partially Reusing the Rating of an old Component after it was updated
 It may happen that a component has been updated, that is, its strength has supposedly changed greatly, but the old rating should still be taken into account. In that case use `componentUpdated`:
-
-    crs.componentUpdated("ComponentName")
-
+```
+#!scala
+crs.componentUpdated("ComponentName")
+```
 The uncertainty of the Component is increased in the knowledge base to take account of the update. At the point of writing this, it is multiplied by 1.5. 
 
 ### TrueSkill's Default Values
@@ -64,19 +70,21 @@ The TrueSkill algorithm relies on some basic variables that influence the update
 For those variables default values are given in the papers that introduced TrueSkill. The Alesia Component Rating System holds these variables in the class `TrueSkillDefaultValues`, an instance of which can be implicitly passed to `TrueSkillRatingSystem`. For most purposes nothing needs to be passed and the default values as given by the paper of [Herbrich et al.](http://research.microsoft.com/apps/pubs/default.aspx?id=67956) are used. 
 
 If you want to change a variable refer to the following example (setting the "skill chain" beta to 500):
-
-    val myDefaultValues = new TrueSkillDefaultValues(beta = 500.0)
-    val crs = alesia.componentrating.TrueSkillRatingSystem()(myDefaultValues, new AdvancedOptions)
-
+```
+#!scala
+val myDefaultValues = new TrueSkillDefaultValues(beta = 500.0)
+val crs = alesia.componentrating.TrueSkillRatingSystem()(myDefaultValues, new AdvancedOptions)
+```
 Note that `new AdvancedOptions` part is necessary here due to a limitation of Scala (both parameters need to be stated).
 The default values you can change are: the default skill consisting of mean and uncertainty (example: `defaultSkill = new NormalDist( myMean, myUncertainty )`), draw probability `pDraw`, skill chain `beta`, uncertainty additive factor tau `tau`, accuracy of the approximative algorithm `delta` (note: the closer to 0 the more accurate) and the debug flag `debug`.
 
 ### Partial Play Component Factors
 The original inventors of TrueSkill considered a scenario, where a player might not participate in the whole game but rather leave or join after some time. To take that into account partial play was developed. 
 When submitting game results to the `TrueSkillRatingSystem` a player can be marked as contributing only partly to his teams performance in this game. To set the partial play factor for a component to 50%:
-
-    crs.setPartialPlayFactor("myComponentName", 0.5)
-
+```
+#!scala
+crs.setPartialPlayFactor("myComponentName", 0.5)
+```
 This is persistent within the TrueSkillRatingSystem instance.
 
 ### The Influence of Team Size
@@ -84,9 +92,10 @@ One of TrueSkill more controversial features is the influence it lends to team s
 
 There are some applications, for which a different approach is preferred. For example, the team strength could be around the average strength of this teams' components, so the influence of team size is (almost) removed. 
 This can be set in the `advancedOptions`, which are then passed to the `TrueSkillRatingSystem` on creation:
-
-    val crs: ComponentRatingSystem = TrueSkillRatingSystem()(new DefaultOptions, new AdvancedOptions(useVPBalancing=true))
-
+```
+#!scala
+val crs: ComponentRatingSystem = TrueSkillRatingSystem()(new DefaultOptions, new AdvancedOptions(useVPBalancing=true))
+```
 Note that if any options are passed, both must be present. The above example uses the *Virtual Player Team Size Balancing* which was observed to be somewhat closer to the desired effect than the *Partial Play Team Size Balancing*.
 
 # Further Reading
@@ -102,5 +111,4 @@ Note that if any options are passed, both must be present. The above example use
 ------|------
 [![Institute of Computer Science @ University of Rostock](images/ifi-logo.png)](http://www.informatik.uni-rostock.de)|[![Modeling & Simulation Research Group @ University of Rostock](images/mosi-logo.png)](http://wwwmosi.informatik.uni-rostock.de/mosi)
 [![ALeSiA project](images/alesia-logo.png)](http://wwwmosi.informatik.uni-rostock.de/mosi/projekte/researchproject.2012-03-30.5547975667)| 
-
 
