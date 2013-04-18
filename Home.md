@@ -4,20 +4,20 @@ This *Component Rating System* allows to evaluate individual components of a sof
 It provides a default implementation that is based on [Microsoft's TrueSkill(tm) player rating system](http://research.microsoft.com/en-us/projects/trueskill) behind a generic interface ready to be used for alternative implementations.
 
 ## Development
-The  Component Rating System (CRS) is written in [Scala](http://www.scala-lang.org), which is bytecode-compatible with Java, i.e. it runs on the JVM. The CRS can thus be easily used in any Scala or Java application. One easy way of setting up a Scala development environment is the [Scala IDE for Eclipse](http://scala-ide.org/). Scala 2.9.2 is required for compilation.
+The  Component Rating System (CRS) is written in [Scala](http://www.scala-lang.org), which is bytecode-compatible with Java, i.e. it runs on the JVM. The CRS can thus be easily used in any Scala or Java application. One way of setting up a Scala development environment is the [Scala IDE for Eclipse](http://scala-ide.org/). Scala 2.9.2 is required for compilation.
 
 ## Usage
-To use the Component Rating System you need to instantiate the class. In this example the implementation of TrueSkill is used:
+To use the Component Rating System you need to instantiate the class. In the following example the implementation using TrueSkill is insantiated:
 ```
 #!scala
 val crs: ComponentRatingSystem = alesia.componentrating.TrueSkillRatingSystem()
 ```
 This instance manages the component ratings and receives updates in the form of component combination comparisons. Initially, nothing is known about your components. This changes as more comparison results are submitted. 
 
-A comparison result is an ordering of components, reflecting their relative performance at the time of the comparison. A simple example will help understand comparison results:
+A comparison result is an ordering of components, reflecting their relative performance shown at the last comparison. A simple example will help understand comparison results:
 
-Let's say we have a set of table tennis players and we want to find the best player, or more precisely, a ranking of the players according to their performance in double matches (2 vs. 2). To begin we randomly form two teams of two players: Alan and Bob play against Caesar and Dionysos. Each player can be viewed as a component and a team as the result of those components working together. Likewise, a game is a comparison of components.
-The games are played and now we want to find out how our ranking of players/components has changed. First we have to submit the game result to the rating system:
+Let's say we have a set of table tennis players and we want to find the best player, or more precisely, a ranking of the players according to their performance in double matches (2 vs. 2). To begin we randomly form two teams of two players: Alan and Bob play against Caesar and Dionysos. Each player can be viewed as a component and a team performance as the result of those components working together. Likewise, a game is a comparison of components.
+The first game is played and now we want to find out how our ranking of players/components has changed. First we have to submit the game result to the rating system:
 ```
 #!scala
 val comparisonResult = List( Set("Caesar","Dionysos"), Set("Alan","Bob") )
