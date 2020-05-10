@@ -101,4 +101,4 @@ Note that if any options are passed, both must be present. The above example use
 [![DFG](images/dfg-logo.jpg)](http://www.dfg.de)|[![University of Rostock](images/unirostock-logo.png)](http://www.uni-rostock.de)
 ------|------
 [![Institute of Computer Science @ University of Rostock](images/ifi-logo.png)](http://www.informatik.uni-rostock.de)|[![Modeling & Simulation Research Group @ University of Rostock](images/mosi-logo.png)](https://mosi.informatik.uni-rostock.de/)
-[ALeSiA project](images/alesia-logo.png)| 
+![ALeSiA project](images/alesia-logo.png)| 
