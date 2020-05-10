@@ -8,8 +8,8 @@ The  Component Rating System (CRS) is written in [Scala](http://www.scala-lang.o
 
 ## Usage
 To use the Component Rating System you need to instantiate the class. In the following example the implementation using TrueSkill is insantiated:
-```
-#!scala
+
+```scala
 val crs: ComponentRatingSystem = alesia.componentrating.TrueSkillRatingSystem()
 ```
 This instance manages the component ratings and receives updates in the form of component combination comparisons. Initially, nothing is known about your components. This changes as more comparison results are submitted. 
@@ -18,8 +18,7 @@ A comparison result is an ordering of components, reflecting their relative perf
 
 Let's say we have a set of table tennis players and we want to find the best player, or more precisely, a ranking of the players according to their performance in double matches (2 vs. 2). To begin we randomly form two teams of two players: Alan and Bob play against Caesar and Dionysos. Each player can be viewed as a component and a team performance as the result of those components working together. Likewise, a game is a comparison of components.
 The first game is played and now we want to find out how our ranking of players/components has changed. First we have to submit the game result to the rating system:
-```
-#!scala
+```scala
 val comparisonResult = List( Set("Caesar","Dionysos"), Set("Alan","Bob") )
 crs.submitResults(comparisonResult)
 ```
@@ -28,13 +27,11 @@ Components are identified by a string. If a new component is submitted to the ra
 Each submission changes the knowledge base and updates what the rating system believes to be the real strength of each component. After several updates, if the submitted comparison results are not too noisy and each component shows up in at least some updates, the rating system comes up with a ranking of the components somewhat resembling their "real" (with regards to the submitted comparison results) strength.
 
 To retrieve the ranking of the components the knowledge base can be accessed in two ways. Firstly, the components can be compared with regards to their current strength using the comparator interface:
-```
-#!scala
+```scala
 val comparisonOfTwoComponents = crs.compare("Alan", "Caesar") // will yield some double < 0 here
 ```
 Secondly, the strength and uncertainty of each component in the knowledge base can be accessed directly:
-```
-#!scala
+```scala
 val strength = crs.getPoints("Caesar") // will yield some double around 30.0 here
 val uncertainty = crs.getUncertainty("Caesar") // will yield some double around 9.0 here
 ```
@@ -42,8 +39,7 @@ The meaning of these values are straight forward: the component with higher poin
 
 ### Setting the Rating of a Component
 To overwrite the rating of one component or to add a component with a certain rating instead of the default one, `injectRating` can be used:
-```
-#!scala
+```scala
 val componentName = "MyComponent"
 val componentPoints = 40.0 // mean
 val componentUncertainty = 8.0 // sigma
@@ -51,8 +47,7 @@ crs.injectRating(componentName, componentPoints, componentUncertainty)
 ```
 ### Partially Reusing the Rating of an old Component after it was updated
 It may happen that a component has been updated, that is, its strength has supposedly changed greatly, but the old rating should still be taken into account. In that case use `componentUpdated`:
-```
-#!scala
+```scala
 crs.componentUpdated("ComponentName")
 ```
 The uncertainty of the Component is increased in the knowledge base to take account of the update. At the point of writing this, it is multiplied by 1.5. 
@@ -69,8 +64,7 @@ The TrueSkill algorithm relies on some basic variables that influence the update
 For those variables default values are given in the papers that introduced TrueSkill. The Alesia Component Rating System holds these variables in the class `TrueSkillDefaultValues`, an instance of which can be implicitly passed to `TrueSkillRatingSystem`. For most purposes nothing needs to be passed and the default values as given by the paper of [Herbrich et al.](http://research.microsoft.com/apps/pubs/default.aspx?id=67956) are used. 
 
 If you want to change a variable refer to the following example (setting the "skill chain" beta to 500):
-```
-#!scala
+```scala
 val myDefaultValues = new TrueSkillDefaultValues(beta = 500.0)
 val crs = alesia.componentrating.TrueSkillRatingSystem()(myDefaultValues, new AdvancedOptions)
 ```
@@ -80,8 +74,7 @@ The default values you can change are: the default skill consisting of mean and 
 ### Partial Play Component Factors
 The original inventors of TrueSkill considered a scenario, where a player might not participate in the whole game but rather leave or join after some time. To take that into account partial play was developed. 
 When submitting game results to the `TrueSkillRatingSystem` a player can be marked as contributing only partly to his teams performance in this game. To set the partial play factor for a component to 50%:
-```
-#!scala
+```scala
 crs.setPartialPlayFactor("myComponentName", 0.5)
 ```
 This is persistent within the TrueSkillRatingSystem instance.
@@ -91,8 +84,7 @@ One of TrueSkill more controversial features is the influence it lends to team s
 
 There are some applications, for which a different approach is preferred. For example, the team strength could be around the average strength of this teams' components, so the influence of team size is (almost) removed. 
 This can be set in the `advancedOptions`, which are then passed to the `TrueSkillRatingSystem` on creation:
-```
-#!scala
+```scala
 val crs: ComponentRatingSystem = TrueSkillRatingSystem()(new DefaultOptions, new AdvancedOptions(useVPBalancing=true))
 ```
 Note that if any options are passed, both must be present. The above example uses the *Virtual Player Team Size Balancing* which was observed to be somewhat closer to the desired effect than the *Partial Play Team Size Balancing*.
@@ -108,5 +100,5 @@ Note that if any options are passed, both must be present. The above example use
 
 [![DFG](images/dfg-logo.jpg)](http://www.dfg.de)|[![University of Rostock](images/unirostock-logo.png)](http://www.uni-rostock.de)
 ------|------
-[![Institute of Computer Science @ University of Rostock](images/ifi-logo.png)](http://www.informatik.uni-rostock.de)|[![Modeling & Simulation Research Group @ University of Rostock](images/mosi-logo.png)](http://wwwmosi.informatik.uni-rostock.de/mosi)
-[![ALeSiA project](images/alesia-logo.png)](http://wwwmosi.informatik.uni-rostock.de/mosi/projekte/researchproject.2012-03-30.5547975667)| 
+[![Institute of Computer Science @ University of Rostock](images/ifi-logo.png)](http://www.informatik.uni-rostock.de)|[![Modeling & Simulation Research Group @ University of Rostock](images/mosi-logo.png)](https://mosi.informatik.uni-rostock.de/)
+[ALeSiA project](images/alesia-logo.png)| 
