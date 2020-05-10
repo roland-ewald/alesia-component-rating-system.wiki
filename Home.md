@@ -90,7 +90,7 @@ val crs: ComponentRatingSystem = TrueSkillRatingSystem()(new DefaultOptions, new
 Note that if any options are passed, both must be present. The above example uses the *Virtual Player Team Size Balancing* which was observed to be somewhat closer to the desired effect than the *Partial Play Team Size Balancing*.
 
 # Further Reading
-* Paper describing the use of TrueSkill for component-based simulation systems: _Jonathan Wienß, Michael Stein, Roland Ewald: Evaluating Simulation Software Components with Player Rating Systems_ (presented at [SIMUTools 2013](http://simutools.org)): https://dl.dropbox.com/u/9062065/uni/documents/alesia/simutools2013/paper_component_rating_system.pdf
+* Paper describing the use of TrueSkill for component-based simulation systems: _Jonathan Wienß, Michael Stein, Roland Ewald: Evaluating Simulation Software Components with Player Rating Systems_ (presented at [SIMUTools 2013](http://simutools.org)): https://dl.acm.org/doi/10.5555/2512734.2512740
 * TrueSkill homepage at Microsoft Research: http://research.microsoft.com/en-us/projects/trueskill/
 * Original paper on TrueSkill by Ralf Herbrich, Tom Minka, and Thore Graepel: http://research.microsoft.com/apps/pubs/default.aspx?id=67956
 * Microsoft Researchs Online Rank Calculator. Useful for checking results: http://atom.research.microsoft.com/trueskill/rankcalculator.aspx 
